@@ -15,7 +15,7 @@ from unittest.mock import Mock, patch
 from ats_utilities.base.setup.factory import BaseBundleFactory
 from ats_utilities.base.setup.options import BaseBundleOptions
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 from dist_py_module.engine import DistPyModule
 from dist_py_module.setup.bundle import DistPyModuleBundle

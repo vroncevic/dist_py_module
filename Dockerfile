@@ -32,16 +32,13 @@ RUN DEBIAN_FRONTEND=noninteractive \
 
 RUN wget https://bootstrap.pypa.io/get-pip.py
 RUN python3 get-pip.py
-RUN python3 -m pip install --upgrade setuptools
-RUN python3 -m pip install --upgrade pip
-RUN python3 -m pip install --upgrade build
+RUN python3 -m pip install --upgrade pip setuptools packaging build
 RUN rm -f get-pip.py
 RUN mkdir /dist_py_module/
 RUN mkdir /tests/
 COPY dist_py_module /dist_py_module/
 COPY pyproject.toml /
 COPY MANIFEST.in /
-COPY setup.py /
 COPY README.md /
 COPY LICENSE /
 COPY requirements.txt /
@@ -54,7 +51,6 @@ RUN rm -rf /dist_py_module/
 RUN rm -rf dist/ tests/
 RUN rm -f pyproject.toml
 RUN rm -f MANIFEST.in
-RUN rm -f setup.py
 RUN rm -f README.md
 RUN rm -f LICENSE
 
