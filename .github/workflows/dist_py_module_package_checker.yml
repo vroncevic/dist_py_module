@@ -5,13 +5,16 @@ on:
     paths:
       - 'dist_py_module/**'
       - 'tests/**'
-      - 'setup.py'
+      - 'pyproject.toml'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'dist_py_module/**'
       - 'tests/**'
-      - 'setup.py'
+      - 'pyproject.toml'
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest

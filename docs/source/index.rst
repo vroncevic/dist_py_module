@@ -62,10 +62,8 @@ To install **dist_py_module** type the following
     cd dist_py_module-x.y.z/
     # python3
     wget https://bootstrap.pypa.io/get-pip.py
-    python3 get-pip.py 
-    python3 -m pip install --upgrade setuptools
-    python3 -m pip install --upgrade pip
-    python3 -m pip install --upgrade build
+    python3 get-pip.py
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
     python3 -m build --no-isolation --wheel
     pip3 install ./dist/dist_py_module-*-py3-none-any.whl
@@ -207,7 +205,7 @@ More documentation and info at
 📄 Copyright and licence
 -------------------------
 
-Copyright (C) 2025 - 2026 by `vroncevic.github.io/dist_py_module <https://vroncevic.github.io/dist_py_module>`_
+Copyright (C) 2025 - 2027 by `vroncevic.github.io/dist_py_module <https://vroncevic.github.io/dist_py_module>`_
 
 **dist_py_module** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

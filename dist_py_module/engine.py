@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     dist_py_module is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,17 +27,18 @@ from sys import stdout
 
 from ats_utilities.base.engine import Base
 from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from dist_py_module.setup.bundle import DistPyModuleBundle
 from dist_py_module.setup.validator import DistPyModuleBundleValidator
 from dist_py_module.infrastructure.cli.icli import ICLI
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/dist_py_module'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/dist_py_module'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/dist_py_module/blob/dev/LICENSE'
-__version__ = '3.1.4'
+__version__ = '3.1.5'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -94,7 +95,7 @@ class DistPyModule(Base):
             )
 
             # Setting up logger for tool engine
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(INFO, '✅ dist_py_module: engine initialized successfully!')
 
         except (ATSValueError, ATSTypeError) as exc:
@@ -125,13 +126,14 @@ class DistPyModule(Base):
                 self._logger.write_log(INFO, '✅ dist_py_module: done!')
                 self._logger.write_log(INFO, '✅ dist_py_module: exiting successfully!')
                 return True
-            self._logger.write_log(ERROR, '❌ dist_py_module: engine not initialized!')
+
+            stdout.write('❌ dist_py_module: engine not initialized!\n')
             return False
 
         except (ATSValueError, ATSTypeError) as exc:
-            self._logger.write_log(ERROR, f'❌ dist_py_module: {exc}!')
+            stdout.write(f'❌ dist_py_module: {exc}!\n')
             return False
 
         except Exception as exc:
-            self._logger.write_log(ERROR, f'❌ dist_py_module unexpected exception: {exc}!')
+            stdout.write(f'❌ dist_py_module unexpected exception: {exc}!\n')
             return False
